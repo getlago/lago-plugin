@@ -8,7 +8,12 @@ https://claude.com/docs/plugins/pre-submission-checklist.md
 these limits. Only Git-tracked files count, because the directory reads the
 repository as GitHub archives it. Standard library only.
 
-Usage: check_directory_limits.py [plugin_folder] [--repo ROOT]
+With --unverified, also apply the file-type allowlist the directory enforces for
+organizations without Verified status: Markdown, text, JSON, YAML, and PNG, JPEG,
+GIF, WebP or ICO images. Scripts, CSV and SVG files are refused. Plugins submitted
+from an unverified organization must pass with this flag.
+
+Usage: check_directory_limits.py [plugin_folder] [--repo ROOT] [--unverified]
 """
 
 from __future__ import annotations
@@ -40,6 +45,12 @@ IMAGE_MAGIC = (
     (b"GIF89a", "gif"),
 )
 FONT_MAGIC = (b"\x00\x01\x00\x00", b"OTTO", b"true", b"wOFF", b"wOF2", b"ttcf")
+# File types the directory accepts from organizations that are not Verified.
+# Files without a suffix, such as LICENSE, count as text.
+UNVERIFIED_SUFFIXES = {
+    "", ".md", ".markdown", ".txt", ".json", ".yaml", ".yml",
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico",
+}
 
 
 def git(repo: Path, *args: str) -> bytes:
@@ -64,7 +75,7 @@ def kind(data: bytes) -> str:
     return "text"
 
 
-def check(repo: Path, plugin: Path) -> tuple[list[str], dict[str, object]]:
+def check(repo: Path, plugin: Path, unverified: bool = False) -> tuple[list[str], dict[str, object]]:
     failures: list[str] = []
     prefix = plugin.relative_to(repo).as_posix()
     for segment in PurePosixPath(prefix).parts:
@@ -123,6 +134,8 @@ def check(repo: Path, plugin: Path) -> tuple[list[str], dict[str, object]]:
             failures.append(f"file is {len(data)} bytes; files other than images and fonts must be at most {MAX_TEXT_BYTES}: {path}")
         if file_kind == "binary":
             failures.append(f"binary file other than PNG, JPEG, GIF, WebP, or a font: {path}")
+        if unverified and PurePosixPath(path).suffix.lower() not in UNVERIFIED_SUFFIXES:
+            failures.append(f"file type refused for unverified organizations (use Markdown, text, JSON, YAML, PNG, JPEG, GIF, WebP or ICO): {path}")
     archive = git(repo, "archive", "--format=tar", "HEAD")
     if len(archive) >= MAX_ARCHIVE_BYTES:
         failures.append(f"repository archive is {len(archive)} bytes; the limit is {MAX_ARCHIVE_BYTES}")
@@ -150,10 +163,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("plugin", nargs="?", type=Path, default=Path("plugins/lago"))
     parser.add_argument("--repo", type=Path, help="repository root; defaults to the plugin folder's Git top level")
+    parser.add_argument("--unverified", action="store_true", help="also apply the file-type allowlist for organizations without Verified status")
     args = parser.parse_args()
     plugin = args.plugin.resolve()
     repo = (args.repo or Path(git(plugin, "rev-parse", "--show-toplevel").decode().strip())).resolve()
-    failures, counts = check(repo, plugin)
+    failures, counts = check(repo, plugin, unverified=args.unverified)
     print(json.dumps({"status": "PASS" if not failures else "FAIL", **counts, "failures": failures}, indent=2))
     return 0 if not failures else 1
 

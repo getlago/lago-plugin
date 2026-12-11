@@ -1,0 +1,47 @@
+{
+  "name": "lago-billing",
+  "displayName": "Lago Billing",
+  "version": "0.1.0",
+  "description": "Run usage-based billing in Lago from Claude: set up metrics and plans, investigate invoices and usage, and review a customer's billing, all through Lago's hosted MCP server.",
+  "author": {
+    "name": "Lago",
+    "url": "https://getlago.com"
+  },
+  "homepage": "https://github.com/getlago/lago-plugin/tree/main/plugins/lago-billing#readme",
+  "repository": "https://github.com/getlago/lago-plugin",
+  "license": "MIT",
+  "keywords": [
+    "lago",
+    "billing",
+    "metering",
+    "usage-based",
+    "invoices",
+    "subscriptions",
+    "mcp"
+  ],
+  "icon": "./assets/icon.png",
+  "skills": "./skills/",
+  "documentationUrl": "https://getlago.com/docs/guide/ai-agents/mcp-server",
+  "privacyPolicyUrl": "https://getlago.com/legal/privacy-policy",
+  "termsOfServiceUrl": "https://getlago.com/legal",
+  "userConfig": {
+    "lago_mcp_url": {
+      "type": "string",
+      "title": "Lago region (MCP URL)",
+      "description": "Pick the hosted MCP URL for your Lago Cloud region. US: https://mcp.getlago.com/mcp (default). EU: https://mcp.eu.getlago.com/mcp. Use the region your Lago organization lives in, or the API key is rejected.",
+      "options": [
+        "https://mcp.getlago.com/mcp",
+        "https://mcp.eu.getlago.com/mcp"
+      ],
+      "default": "https://mcp.getlago.com/mcp",
+      "required": true
+    },
+    "lago_api_key": {
+      "type": "string",
+      "title": "Lago API key",
+      "description": "Your Lago API key, from Developers > API keys in the Lago app. It is sent only to the Lago MCP URL above, as an Authorization: Bearer header. Use a sandbox organization's key to try the plugin safely.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

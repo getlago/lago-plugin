@@ -4,6 +4,13 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### lago-billing 0.1.0: MCP-first plugin
+
+- Add `plugins/lago-billing`, installed as `lago-billing@lago-plugins` in Claude Code. It connects to Lago's hosted MCP server over HTTP and ships Markdown skills only: `billing-setup`, `invoice-investigation`, and `customer-billing-overview`.
+- The region is a `lago_mcp_url` setting limited to the US and EU hosted URLs. The API key is a sensitive `userConfig` value, sent only to that URL as an `Authorization: Bearer` header.
+- Every write in Lago needs the user's explicit yes. New pricing is proved with `preview_invoice`, which creates nothing.
+- CI runs the directory limits check and strict manifest validation on the new folder. The `lago` plugin is unchanged.
+
 ### 0.3.2: directory validation holds
 
 - Move `release_integrity.py` and `RELEASE-MANIFEST.json` from the plugin folder to `tools/release/`. CI still verifies every plugin file hash. The skill no longer runs a bundle self-check before the demo; it runs only the plugin's own `run_demo.py` and never a same-named application script.

@@ -23,7 +23,7 @@ This plugin works in Claude Code today. Claude chat and Cowork need the Lago con
    /plugin install lago-billing@lago-plugins
    ```
 
-2. Choose your region. The hosted MCP URL depends on where your Lago Cloud organization lives:
+2. Pick your region when asked. The hosted MCP URL depends on where your Lago Cloud organization lives:
 
    | Region | MCP URL |
    | --- | --- |
@@ -39,6 +39,5 @@ Self-hosted Lago: this plugin targets Lago Cloud. Run the `ghcr.io/getlago/mcp-s
 - **No local code.** The plugin is Markdown skills plus an MCP connection. It runs no scripts, hooks or package installs.
 - **One network destination.** Requests go only to the MCP URL you chose. Your API key is sent there as an `Authorization: Bearer` header, the same key the Lago REST API uses.
 - **Stored settings.** The region URL is stored in your Claude Code settings. The API key is marked sensitive and stored in Claude Code's credential store: the macOS Keychain, or `~/.claude/.credentials.json` where no keychain is available.
-- **Rate limits.** The hosted MCP allows 5 requests per second per organization, or 1 per second for self-serve sandboxes.
 
 Docs: [Lago MCP server](https://getlago.com/docs/guide/ai-agents/mcp-server). Issues: [getlago/lago-plugin](https://github.com/getlago/lago-plugin/issues).

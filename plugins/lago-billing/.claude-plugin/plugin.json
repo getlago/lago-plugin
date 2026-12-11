@@ -29,6 +29,10 @@
       "type": "string",
       "title": "Lago region (MCP URL)",
       "description": "Pick the hosted MCP URL for your Lago Cloud region. US: https://mcp.getlago.com/mcp (default). EU: https://mcp.eu.getlago.com/mcp. Use the region your Lago organization lives in, or the API key is rejected.",
+      "options": [
+        "https://mcp.getlago.com/mcp",
+        "https://mcp.eu.getlago.com/mcp"
+      ],
       "default": "https://mcp.getlago.com/mcp",
       "required": true
     },

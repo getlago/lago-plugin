@@ -19,6 +19,8 @@ No plugin support in your agent, or nothing installed yet? Follow [START_HERE.md
 
 Start a new task, then ask `/lago:implementation show me what Lago can do`. The [plugin README](plugins/lago/README.md#install) covers the Anthropic plugin directory, the offline demo, and the run/send/store disclosure.
 
+To run billing in an existing Lago Cloud organization from Claude Code, install the separate MCP-backed plugin with `/plugin install lago-billing@lago-plugins`. Its [README](plugins/lago-billing/README.md) covers the region and API key settings.
+
 ### Codex
 
 Codex reads `plugins/lago/.codex-plugin/plugin.json` through the repository marketplace in `.agents/plugins/marketplace.json`:
@@ -98,7 +100,7 @@ Format and installation references: [Copilot CLI](https://docs.github.com/en/cop
 
 Discovery, product mapping, billing education, pricing-page analysis, offline examples, and money calculations need no application repository. Repository access becomes useful when implementing the adapter, connecting real product events, and fitting Lago into existing billing architecture.
 
-Making MCP mandatory would put connection setup, authentication, and permissions in front of the first useful result. The plugin therefore works offline across Claude Code and Codex, for Lago Cloud and self-hosted deployments. When compatible Lago tools are already available, MCP may add supported live reads or explicitly approved actions, but it never gates the core experience and this repository does not bundle or duplicate it.
+Making MCP mandatory would put connection setup, authentication, and permissions in front of the first useful result. The plugin therefore works offline across Claude Code and Codex, for Lago Cloud and self-hosted deployments. When compatible Lago tools are already available, MCP may add supported live reads or explicitly approved actions, but it never gates the `lago` plugin's core experience. The separate `lago-billing` plugin is the MCP-first option: it connects to Lago's hosted MCP server and does nothing without it.
 
 ## How the Lago CLI fits
 

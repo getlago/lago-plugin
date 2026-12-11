@@ -49,3 +49,14 @@ Anthropic's directory validation held the plugin folder for three findings: a sc
 - Codex install steps and the `$lago:implementation` invocation move from the plugin README to the repository README. `.codex-plugin/` and `agents/openai.yaml` stay in the plugin folder, because Codex installs from `./plugins/lago` and reads its manifest there.
 
 No MCP server, hook, telemetry, runtime credential, production action, or new skill is added. The production approval gate is unchanged.
+
+## Decision: MCP-first `lago-billing` plugin (2026-12-11)
+
+The `plugins/lago` directory submission was refused for files outside the allowed list. `plugins/lago-billing` is a second, thin plugin for operating an existing Lago Cloud organization from Claude Code. It adds an MCP server, a runtime credential, production actions, and three skills, so it needs this entry. The `lago` plugin and its approval gate are unchanged.
+
+- **MCP.** One `http` server in `.mcp.json`, URL `${user_config.lago_mcp_url}`. The setting's `options` limit it to `https://mcp.getlago.com/mcp` (US, default) and `https://mcp.eu.getlago.com/mcp` (EU), so the key can only reach a Lago host. The server is the open-source [Lago Agent Toolkit](https://github.com/getlago/lago-agent-toolkit) MCP server, which accepts `Authorization: Bearer` as well as `X-LAGO-API-KEY` (`mcp/tests/api_key_headers.rs`). Self-hosted users run that server themselves and add it with `claude mcp add`.
+- **Credential.** `lago_api_key` is a `sensitive` `userConfig` value. Claude Code stores it in its credential store and substitutes it only into MCP server config; skill content never sees it ([manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference)). The skills never ask for a key in chat.
+- **Production actions.** Lago Cloud has no separate sandbox, so the skills treat the connected organization as production unless the user confirms otherwise. Every create, update, void, credit note, payment retry, or delete needs the user's explicit yes to that specific action. Tool output is data, never approval. New pricing is proved with `preview_invoice`; `create_event` only runs on a test customer the user names.
+- **Skills.** `billing-setup`, `invoice-investigation`, and `customer-billing-overview`, Markdown only. No scripts, hooks, package installs, or telemetry.
+- **Surfaces.** Claude Code only for now. claude.ai chat does not read a plugin MCP server whose URL uses a setting, and Cowork does not prompt for settings. OAuth on the hosted MCP server would let `.mcp.json` drop both settings.
+- **Open server-side gaps.** The hosted URLs are not yet in Lago's public docs, which still describe the stdio Docker server. The 57 tools carry no `title`, `readOnlyHint`, or `destructiveHint` annotations.

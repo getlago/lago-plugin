@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lago": {
+      "type": "http",
+      "url": "${user_config.lago_mcp_url}",
+      "headers": {
+        "Authorization": "Bearer ${user_config.lago_api_key}"
+      }
+    }
+  }
+}

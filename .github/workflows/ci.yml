@@ -75,10 +75,10 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
-      - name: Check Anthropic plugin directory file limits
+      - name: Check Anthropic plugin directory file limits (lago-billing must pass the unverified allowlist)
         run: |
           python scripts/check_directory_limits.py plugins/lago
-          python scripts/check_directory_limits.py plugins/lago-billing
+          python scripts/check_directory_limits.py plugins/lago-billing --unverified
       # Pinned to a release at least two weeks old. `--profile directory` arrived
       # after 2.1.292; add it here once a release that has it is two weeks old.
       - name: Install Claude Code

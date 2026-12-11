@@ -52,6 +52,31 @@ class DirectoryLimitTests(unittest.TestCase):
         self.assertEqual(failures, [])
         self.assertLessEqual(counts["plugin_files"], self.limits.MAX_PLUGIN_FILES)
 
+    def test_lago_billing_passes_unverified_allowlist(self):
+        failures, _ = self.limits.check(ROOT, ROOT / "plugins/lago-billing", unverified=True)
+        self.assertEqual(failures, [])
+
+    def test_unverified_allowlist_refuses_scripts_csv_and_svg(self):
+        (self.plugin / "run.py").write_text("print(1)\n")
+        (self.plugin / "ledger.csv").write_text("a,b\n")
+        (self.plugin / "logo.svg").write_text("<svg/>\n")
+        failures = self.failures_unverified()
+        for name in ("run.py", "ledger.csv", "logo.svg"):
+            self.assertTrue(any(f.startswith("file type refused") and f.endswith(f"plugins/lago/{name}") for f in failures), name)
+
+    def test_unverified_allowlist_accepts_allowed_types(self):
+        (self.plugin / "LICENSE").write_text("MIT\n")
+        (self.plugin / ".mcp.json").write_text("{}\n")
+        (self.plugin / "notes.yaml").write_text("a: 1\n")
+        (self.plugin / "icon.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x01" * 16)
+        self.assertEqual(self.failures_unverified(), [])
+
+    def failures_unverified(self) -> list[str]:
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "fixture", "--allow-empty")
+        failures, _ = self.limits.check(self.repo, self.plugin, unverified=True)
+        return failures
+
     def test_junk_files_fail(self):
         for name in (".DS_Store", "Thumbs.db", "desktop.ini"):
             (self.plugin / name).write_bytes(b"x")

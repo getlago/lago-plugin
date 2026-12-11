@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   deterministic-validation:
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:

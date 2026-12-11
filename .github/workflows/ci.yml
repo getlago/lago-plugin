@@ -36,7 +36,9 @@ jobs:
       - name: Validate public plugin source
         run: python scripts/validate_repo.py .
       - name: Verify release bundle integrity
-        run: python tools/release/release_integrity.py check plugins/lago --manifest tools/release/RELEASE-MANIFEST.json
+        run: |
+          python tools/release/release_integrity.py check plugins/lago --manifest tools/release/RELEASE-MANIFEST.json
+          python tools/release/release_integrity.py check plugins/lago-billing --manifest tools/release/RELEASE-MANIFEST-lago-billing.json
 
   start-here:
     runs-on: ubuntu-latest

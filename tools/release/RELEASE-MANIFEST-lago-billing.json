@@ -1,0 +1,14 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    ".claude-plugin/plugin.json": "35e5efb6df5d6d107cc8ad5b6e5c18b5f95a009655db3f36d7d190941d33e36b",
+    ".mcp.json": "51846331fcba6adebe786da50799645a7ce398fc1e56de2de2d843899312cf44",
+    "LICENSE": "a586c6551ce311a9e882cf34aba6b5f5c3e882d07450a6c49a920851fcce3e5f",
+    "README.md": "114c1da9142b46a1e2d539cdfb2c051faf65486a62d47458e911b9a96e21de91",
+    "assets/icon.png": "c4789969f94506fa1199d46e89355c449d46ea85bc7a3ab4d6c74ebdd9d5c407",
+    "skills/billing-setup/SKILL.md": "a261dfeade716256508f493e8160721316d7a8508d836e92644524279b8325e1",
+    "skills/customer-billing-overview/SKILL.md": "c824deb4ba0b028e125e09b91fa12624ebfeb7f8f1d1a7bed62ba13be06f4ffa",
+    "skills/invoice-investigation/SKILL.md": "35a393898b52854e2475bc05ac4e0e6beba06303383b66ce2fc0a78e9d6e83a4"
+  },
+  "schema": 1
+}

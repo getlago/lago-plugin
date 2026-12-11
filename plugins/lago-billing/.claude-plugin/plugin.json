@@ -1,7 +1,7 @@
 {
   "name": "lago-billing",
   "displayName": "Lago Billing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run usage-based billing in Lago from Claude: set up metrics and plans, investigate invoices and usage, and review a customer's billing, all through Lago's hosted MCP server.",
   "author": {
     "name": "Lago",

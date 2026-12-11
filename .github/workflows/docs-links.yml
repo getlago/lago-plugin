@@ -27,6 +27,7 @@ jobs:
           --domain chargebee.com
           --domain github.com
           | grep -Ev '^https://api(\.eu)?\.getlago\.com/?$'
+          | grep -Ev '^https://mcp(\.eu)?\.getlago\.com/mcp'
           > official-links.txt
       - name: Resolve official links
         run: |

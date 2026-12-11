@@ -15,7 +15,7 @@
     {
       "name": "lago-billing",
       "source": "./plugins/lago-billing",
-      "description": "Run billing in Lago from Claude through Lago's hosted MCP server: set up pricing, investigate invoices and usage, and review customers. Choose the US or EU region."
+      "description": "Run billing in Lago from Claude Code through Lago's hosted MCP server: set up pricing, investigate invoices and usage, and review customers. Choose the US or EU region."
     }
   ]
 }

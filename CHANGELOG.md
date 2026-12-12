@@ -4,6 +4,14 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### lago-billing 0.1.1: fixes from a live test
+
+- Ran each skill's read path against a Lago Cloud test organization: customer overview, a full invoice recomputation, and the billing-setup proof step.
+- `invoice-investigation`: a charge with filters produces one fee per filter value; match fees to filters by unit price, compare against `precise_amount`, and check the fee sum against `fees_amount_cents`.
+- `customer-billing-overview`: `list_customer_invoices` returns totals without fees; use `payment_overdue` for overdue invoices.
+- `billing-setup`: if `preview_invoice` fails, report it and rely on the worked example; never fall back to sending an event. The hosted server currently fails every preview with a serialization error.
+- All skills retry a read once after a connection error. Release integrity now hashes `plugins/lago-billing`.
+
 ### lago-billing 0.1.0: MCP-first plugin
 
 - Add `plugins/lago-billing`, installed as `lago-billing@lago-plugins` in Claude Code. It connects to Lago's hosted MCP server over HTTP and ships Markdown skills only: `billing-setup`, `invoice-investigation`, and `customer-billing-overview`.
